@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>HireLens Test</title>
+</head>
+
+<body>
+
+    <h1>Component Successfully Loaded</h1>
+
+    <button onclick="sendData()">Test Communication</button>
+
+    <script>
+        function sendData() {
+            window.parent.postMessage(
+                {
+                    type: "streamlit:setComponentValue",
+                    value: "SUCCESS"
+                },
+                "*"
+            );
+        }
+
+        window.parent.postMessage(
+            {
+                type: "streamlit:componentReady",
+                apiVersion: 1
+            },
+            "*"
+        );
+
+        window.parent.postMessage(
+            {
+                type: "streamlit:setFrameHeight",
+                height: 200
+            },
+            "*"
+        );
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+venv312/
+__pycache__/
+*.pyc
+.env
+interview_videos/
+recordings/
+recording.wav
+data/
