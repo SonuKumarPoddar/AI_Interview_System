@@ -1,5 +1,9 @@
 streamlit
 google-genai
-opencv-python
+opencv-python-headless
 python-dotenv
 reportlab
+pandas
+numpy
+Pillow
+openpyxl
