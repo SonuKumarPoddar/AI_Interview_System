@@ -22,7 +22,7 @@ db.initialize_database()
 
 st.set_page_config(
     page_title="HireLens | Admin & Interviews",
-    page_icon="🎯",
+    page_icon="💼",
     layout="wide"
 )
 
@@ -98,11 +98,26 @@ div.stButton>button:hover,div.stDownloadButton>button:hover { transform:translat
 [data-testid="stTable"], [data-testid="stDataFrame"] { border-radius:14px; overflow:hidden; }
 hr { border-color:rgba(148,163,184,.18); }
 [data-testid="stAlert"] { border-radius:14px; }
-/* Fix pale text on light Streamlit alert/message boxes (info, success, warning, error) */
-[data-testid="stAlert"] *, [data-testid="stAlert"] p,
-[data-testid="stAlert"] div, [data-testid="stAlert"] span,
-[data-testid="stAlert"] li { color:#172033 !important; -webkit-text-fill-color:#172033 !important; }
-[data-testid="stAlert"] svg { color:#172033 !important; fill:#172033 !important; }
+/* FIX: Make all Streamlit alert text clearly visible on the dark theme */
+[data-testid="stAlert"],
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] li,
+[data-testid="stAlert"] strong,
+[data-testid="stAlert"] em,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+[data-testid="stAlert"] svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
 /* Explicitly readable portal selector, even in the dark sidebar */
 [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"],
 [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] *,
@@ -115,18 +130,190 @@ hr { border-color:rgba(148,163,184,.18); }
 [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li {
   color:#d8e1f5;
 }
-/* Keep alert text dark when markdown is rendered inside a message */
+/* Ensure alert Markdown content remains white and visible */
 [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] li {
-  color:#172033 !important; -webkit-text-fill-color:#172033 !important;
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] span {
+  color:#ffffff !important; -webkit-text-fill-color:#ffffff !important; opacity:1 !important;
 }
 [data-testid="stTabs"] button { color:#cbd5e1; }
 [data-testid="stTabs"] button[aria-selected="true"] { color:#a5b4fc; border-bottom-color:#a78bfa; }
 [data-testid="stFileUploader"] section { border-radius:16px; border:1px dashed rgba(34,211,238,.5); background:rgba(17,26,46,.6); }
 footer { visibility:hidden; }
+/* HireLens contrast fixes: alerts/status boxes use dark surfaces and bright text */
+[data-testid="stAlert"] { background:rgba(20,31,53,.96) !important; border:1px solid rgba(148,163,184,.32) !important; }
+[data-testid="stAlert"] *, [data-testid="stAlert"] p, [data-testid="stAlert"] span,
+[data-testid="stAlert"] li, [data-testid="stAlert"] div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {
+  color:#f8fafc !important; -webkit-text-fill-color:#f8fafc !important; opacity:1 !important;
+}
+[data-testid="stStatusWidget"] { background:rgba(20,31,53,.96) !important; }
+[data-testid="stStatusWidget"] *, [data-testid="stToast"] *, [data-testid="stNotification"] * { color:#f8fafc !important; }
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { color:#e5edff !important; }
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button { color:#fff !important; -webkit-text-fill-color:#fff !important; opacity:1 !important; }
+
+/* ==========================================================
+   HIRELENS GLOBAL READABILITY OVERRIDES
+   Dark navy surfaces always use light text; light input surfaces use dark text.
+   ========================================================== */
+/* Keep Streamlit alerts/status messages on a dark surface to avoid white-on-white */
+[data-testid="stAlert"], [data-testid="stToast"], [data-testid="stNotification"] {
+  background:#15213a !important; color:#f8fafc !important;
+  border:1px solid rgba(148,163,184,.38) !important; border-radius:14px !important;
+}
+[data-testid="stAlert"] *, [data-testid="stToast"] *, [data-testid="stNotification"] * {
+  color:#f8fafc !important; -webkit-text-fill-color:#f8fafc !important;
+  opacity:1 !important; text-shadow:none !important;
+}
+/* Status/progress/empty-state text */
+[data-testid="stStatusWidget"], [data-testid="stStatusWidget"] *,
+[data-testid="stProgress"] *, [data-testid="stEmptyState"] *,
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] blockquote { color:#eaf1ff !important; }
+/* All labels, captions, help text, and form descriptions on dark page surfaces */
+[data-testid="stWidgetLabel"] *, [data-testid="stWidgetLabel"] p,
+[data-testid="stCaptionContainer"] *, [data-testid="stHelp"] *,
+[data-testid="stForm"] p, [data-testid="stForm"] label,
+[data-testid="stVerticalBlockBorderWrapper"] p,
+[data-testid="stExpander"] p, [data-testid="stExpander"] li { color:#eaf1ff !important; }
+/* Inputs retain light backgrounds and dark text for readability */
+[data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
+[data-testid="stNumberInput"] input, [data-testid="stDateInput"] input,
+[data-testid="stTimeInput"] input, [data-testid="stSelectbox"] input,
+[data-testid="stMultiSelect"] input { background:#f8fafc !important; color:#172033 !important;
+  -webkit-text-fill-color:#172033 !important; caret-color:#172033 !important; }
+/* Dropdown and table surfaces */
+[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"], [role="option"] { background:#f8fafc !important; color:#172033 !important; }
+[role="option"] * { color:#172033 !important; -webkit-text-fill-color:#172033 !important; }
+[data-testid="stDataFrame"] *, [data-testid="stTable"] * { color:#172033 !important; }
+/* Tab text, radio/checkbox labels, and disabled controls */
+[data-testid="stTabs"] button, [data-testid="stRadio"] label *,
+[data-testid="stCheckbox"] label *, [data-testid="stToggle"] label * { color:#eaf1ff !important; }
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button,
+[data-testid="stFormSubmitButton"] button { color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important; opacity:1 !important; }
+
+/* ==========================================================
+   FINAL POPUP / ALERT / INFO MESSAGE CONTRAST FIX
+   Light-blue message surfaces with dark navy text and icons.
+   Overrides earlier alert rules above intentionally.
+   ========================================================== */
+[data-testid="stAlert"],
+[data-testid="stToast"],
+[data-testid="stNotification"],
+[role="alert"], [role="status"],
+[data-baseweb="notification"] {
+    background:#eaf2ff !important;
+    background-color:#eaf2ff !important;
+    border:1px solid #c5d5ed !important;
+    border-radius:14px !important;
+    opacity:1 !important;
+}
+[data-testid="stAlert"] *,
+[data-testid="stToast"] *,
+[data-testid="stNotification"] *,
+[role="alert"] *, [role="status"] *,
+[data-baseweb="notification"] *,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] *,
+[data-testid="stToast"] [data-testid="stMarkdownContainer"] * {
+    color:#172033 !important;
+    -webkit-text-fill-color:#172033 !important;
+    opacity:1 !important;
+    text-shadow:none !important;
+}
+[data-testid="stAlert"] svg,
+[data-testid="stToast"] svg,
+[data-testid="stNotification"] svg,
+[role="alert"] svg, [role="status"] svg,
+[data-baseweb="notification"] svg {
+    color:#172033 !important;
+    fill:#172033 !important;
+    opacity:1 !important;
+}
+[data-testid="stAlert"] button,
+[data-testid="stToast"] button,
+[data-testid="stNotification"] button {
+    color:#172033 !important;
+    -webkit-text-fill-color:#172033 !important;
+}
+/* Streamlit status containers, including expanded/collapsed status text */
+[data-testid="stStatusWidget"] {
+    background:#eaf2ff !important;
+    border:1px solid #c5d5ed !important;
+    border-radius:14px !important;
+}
+[data-testid="stStatusWidget"] *,
+[data-testid="stStatusWidget"] [data-testid="stMarkdownContainer"] * {
+    color:#172033 !important;
+    -webkit-text-fill-color:#172033 !important;
+    opacity:1 !important;
+}
+/* Progress labels and notification-style empty states */
+[data-testid="stProgress"] label,
+[data-testid="stProgress"] p,
+[data-testid="stEmptyState"] p {
+    color:#eaf1ff !important;
+    -webkit-text-fill-color:#eaf1ff !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
+
+
+
+# LAST-RESORT GLOBAL CONTRAST OVERRIDE FOR STREAMLIT MESSAGE BOXES
+# This deliberately uses dark navy message surfaces with white text.
+# It is placed after the existing theme CSS so it wins over prior alert rules.
+st.markdown("""
+<style>
+/* Streamlit message/alert boxes across versions */
+div[data-testid="stAlert"], div.stAlert,
+div[data-testid="stToast"], div[data-testid="stNotification"],
+div[role="alert"], div[role="status"],
+div[data-baseweb="notification"],
+div[class*="alert"], div[class*="Alert"] {
+    background: #15213a !important;
+    background-color: #15213a !important;
+    border: 1px solid #64748b !important;
+    border-radius: 12px !important;
+    opacity: 1 !important;
+}
+/* Force text colour on every nested element, regardless of Streamlit theme */
+div[data-testid="stAlert"] *, div.stAlert *,
+div[data-testid="stToast"] *, div[data-testid="stNotification"] *,
+div[role="alert"] *, div[role="status"] *,
+div[data-baseweb="notification"] *,
+div[class*="alert"] *, div[class*="Alert"] *,
+[data-testid="stAlert"] p, [data-testid="stAlert"] span,
+[data-testid="stAlert"] li, [data-testid="stAlert"] a,
+[data-testid="stAlert"] code, [data-testid="stAlert"] strong,
+[data-testid="stAlert"] em, [data-testid="stAlert"] label {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    visibility: visible !important;
+}
+/* Icons and SVG paths */
+div[data-testid="stAlert"] svg, div.stAlert svg,
+div[data-testid="stToast"] svg, div[role="alert"] svg,
+div[role="status"] svg, div[data-baseweb="notification"] svg,
+div[data-testid="stAlert"] svg *, div.stAlert svg * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    opacity: 1 !important;
+}
+/* Alert buttons/close controls */
+div[data-testid="stAlert"] button, div.stAlert button,
+div[data-testid="stToast"] button, div[role="alert"] button {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 # ---------------- PASSWORD ----------------
 
@@ -170,6 +357,10 @@ def init_state():
         "admin_id": None,
         "admin_username": "",
         "admin_page": "Dashboard",
+        "portal_selection": "Admin Panel",
+        "previous_admin_page": "Dashboard",
+        "back_target_page": None,
+        "navigation_has_activity": False,
 
         "selected_job_pk": None,
         "selected_candidate_id": None,
@@ -207,6 +398,19 @@ def init_state():
 
 
 init_state()
+
+
+def render_page_heading(title, icon_svg):
+    """Render a professional custom SVG page icon with the original heading."""
+    st.markdown(f"""
+    <div style="display:flex;align-items:center;gap:18px;margin:0 0 1.15rem 0;">
+      <div style="width:66px;height:66px;display:flex;align-items:center;justify-content:center;
+                  border-radius:18px;background:linear-gradient(145deg,rgba(139,92,246,.2),rgba(34,211,238,.12));
+                  border:1px solid rgba(167,139,250,.32);box-shadow:0 8px 24px rgba(0,0,0,.18);">
+        {icon_svg}
+      </div>
+      <div style="font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-1.5px;color:#f4f6ff;line-height:1.1;">{html.escape(title)}</div>
+    </div>""", unsafe_allow_html=True)
 
 
 def reset_candidate():
@@ -258,7 +462,21 @@ def login_admin(username):
 
 def admin_auth():
 
-    st.title("🔐 Admin Access")
+    st.markdown("""
+    <div style="margin:0 0 12px 0;">
+      <svg width="116" height="116" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="display:block;margin-bottom:18px;">
+<defs><linearGradient id="authg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<rect x="8" y="8" width="104" height="104" rx="28" fill="#111a2e" stroke="url(#authg)" stroke-width="5"/>
+<path d="M60 22 91 34v23c0 23-13 37-31 47C42 94 29 80 29 57V34z" fill="url(#authg)" opacity=".22"/>
+<path d="M60 25 88 36v21c0 20-12 33-28 42C44 90 32 77 32 57V36z" fill="none" stroke="url(#authg)" stroke-width="5" stroke-linejoin="round"/>
+<rect x="45" y="50" width="30" height="25" rx="6" fill="#101827" stroke="#eaf2ff" stroke-width="4"/>
+<path d="M51 50v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#eaf2ff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="60" cy="61" r="4" fill="#22d3ee"/><path d="M60 65v5" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<circle cx="83" cy="83" r="17" fill="#22d3ee" stroke="#111a2e" stroke-width="4"/><path d="m75 83 6 6 11-13" fill="none" stroke="#101827" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+      <div style="font-size:clamp(34px,4vw,48px);font-weight:850;letter-spacing:-1.4px;color:#f4f6ff;line-height:1.05;">Admin Access</div>
+    </div>
+    """, unsafe_allow_html=True)
     st.caption("Sign in to your HireLens workspace or create a new admin account.")
 
     login_tab, register_tab = st.tabs(["Login", "Create Account"])
@@ -326,7 +544,19 @@ def admin_auth():
 
 def admin_sidebar():
 
-    st.sidebar.markdown("## 🎯 HireLens")
+    st.sidebar.markdown("""
+    <div style="margin:0 0 18px 0;">
+      <svg width="76" height="76" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+<defs><linearGradient id="brandg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<rect x="4" y="4" width="72" height="72" rx="22" fill="url(#brandg)"/>
+<rect x="13" y="13" width="54" height="54" rx="16" fill="#111a2e"/>
+<path d="M24 28h26v27H24z" fill="none" stroke="#eaf2ff" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M30 35h14M30 41h14M30 47h8" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+<circle cx="39" cy="36" r="8" fill="none" stroke="#22d3ee" stroke-width="3"/>
+<path d="M53 31 64 25v25l-11-6z" fill="#22d3ee"/>
+<path d="m31 58 6 5 12-13" fill="none" stroke="#eaf2ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+    </div>""", unsafe_allow_html=True)
 
     pages = [
         "Dashboard",
@@ -343,6 +573,12 @@ def admin_sidebar():
         if st.session_state.admin_page in pages else 0
     )
 
+    if page != st.session_state.admin_page:
+        # Record the page we came from. The global Back control toggles between
+        # the current page and this last visited page (including Dashboard).
+        st.session_state.back_target_page = st.session_state.admin_page
+        st.session_state.previous_admin_page = st.session_state.admin_page
+        st.session_state.navigation_has_activity = True
     st.session_state.admin_page = page
 
     st.sidebar.markdown("---")
@@ -354,6 +590,11 @@ def admin_sidebar():
         st.session_state.admin_name = ""
         st.session_state.admin_username = ""
         st.session_state.admin_id = None
+        st.session_state.admin_page = "Dashboard"
+        st.session_state.back_target_page = None
+        st.session_state.navigation_has_activity = False
+        st.session_state.selected_job_pk = None
+        st.session_state.selected_candidate_id = None
 
         st.rerun()
 
@@ -362,7 +603,7 @@ def admin_sidebar():
 
 def dashboard():
 
-    st.title("📊 Dashboard")
+    render_page_heading("Dashboard", """<svg width="38" height="38" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="8" fill="none" stroke="#a78bfa" stroke-width="3"/><path d="M13 32V24M22 32V16M31 32V21M39 32V12" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/></svg>""")
 
     st.markdown(
         f"### Welcome back, "
@@ -401,6 +642,8 @@ def dashboard():
         if c3.button("Open", key=f"dash_{row['id']}"):
 
             st.session_state.selected_job_pk = row["id"]
+            st.session_state.back_target_page = "Dashboard"
+            st.session_state.navigation_has_activity = True
             st.session_state.admin_page = "Manage Jobs"
 
             st.rerun()
@@ -410,7 +653,7 @@ def dashboard():
 
 def create_job_page():
 
-    st.title("➕ Create Job")
+    render_page_heading("Create Job", """<svg width="38" height="38" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9" fill="none" stroke="#a78bfa" stroke-width="3"/><path d="M24 15v18M15 24h18" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/></svg>""")
 
     with st.form("create_job_form"):
 
@@ -483,7 +726,15 @@ def show_candidate_report(candidate_id):
 
     st.markdown("---")
 
-    st.markdown(f"## 📄 Report: {cand['name']}")
+    report_title_col, report_close_col = st.columns([6, 1])
+    report_title_col.markdown(f"## 📄 Report: {cand['name']}")
+    if report_close_col.button("✖ Close", key=f"close_report_view_{candidate_id}", use_container_width=True):
+        # Close whichever admin report-view context is currently active.
+        if st.session_state.get("selected_candidate_id") == candidate_id:
+            st.session_state.selected_candidate_id = None
+        if st.session_state.get("reports_view_candidate_id") == candidate_id:
+            st.session_state.reports_view_candidate_id = None
+        st.rerun()
 
     if report:
 
@@ -534,6 +785,17 @@ def show_candidate_report(candidate_id):
                 except:
 
                     st.write(a["evaluation"])
+
+    # Bottom close control: available after the full report and interview answers.
+    st.markdown("---")
+    bottom_close_col1, bottom_close_col2, bottom_close_col3 = st.columns([2, 2, 2])
+    with bottom_close_col2:
+        if st.button("✖ Close Report", key=f"close_report_bottom_{candidate_id}", use_container_width=True):
+            if st.session_state.get("selected_candidate_id") == candidate_id:
+                st.session_state.selected_candidate_id = None
+            if st.session_state.get("reports_view_candidate_id") == candidate_id:
+                st.session_state.reports_view_candidate_id = None
+            st.rerun()
 
 
 # ---------------- MANAGE JOBS ----------------
@@ -634,7 +896,7 @@ def build_candidate_excel(candidate_rows):
 
 def manage_jobs():
 
-    st.title("🗂️ Manage Jobs")
+    render_page_heading("Manage Jobs", """<svg width="38" height="38" viewBox="0 0 48 48"><path d="M5 15a5 5 0 0 1 5-5h12l4 5h12a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z" transform="translate(0 -4)" fill="none" stroke="#a78bfa" stroke-width="3"/><path d="M8 22h32" stroke="#22d3ee" stroke-width="3"/></svg>""")
 
     rows = db.get_jobs(st.session_state.admin_id)
 
@@ -652,13 +914,8 @@ def manage_jobs():
 
         if job:
 
-            if st.button("← Back"):
-
-                st.session_state.selected_job_pk = None
-                st.session_state.selected_candidate_id = None
-
-                st.rerun()
-
+            # Page-level navigation is handled by the single global Back button.
+            # Avoid rendering a second Back control inside the job detail view.
             job_detail(job)
 
             return
@@ -684,6 +941,8 @@ def manage_jobs():
 
             if c3.button("View", key=f"job_{row['id']}"):
                 st.session_state.selected_job_pk = row["id"]
+                st.session_state.back_target_page = st.session_state.get("admin_page", "Dashboard")
+                st.session_state.navigation_has_activity = True
                 st.rerun()
 
             if c4.button("Delete", key=f"delete_job_{row['id']}"):
@@ -708,7 +967,7 @@ def manage_jobs():
 
 def candidates_page():
 
-    st.title("👥 Candidates")
+    render_page_heading("Candidates", """<svg width="38" height="38" viewBox="0 0 48 48"><circle cx="17" cy="17" r="8" fill="none" stroke="#a78bfa" stroke-width="3"/><circle cx="33" cy="19" r="7" fill="none" stroke="#22d3ee" stroke-width="3"/><path d="M5 39c1-9 6-13 12-13s11 4 12 13M27 30c7-3 14 2 16 9" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/></svg>""")
 
     rows = db.get_candidates(admin_id=st.session_state.admin_id)
 
@@ -752,46 +1011,67 @@ def candidates_page():
 # ---------------- REPORTS ----------------
 
 def reports_page():
-
+    """Admin reports list with View, Download PDF and Delete Report actions."""
     st.title("📑 Reports")
 
     rows = db.get_candidate_reports(admin_id=st.session_state.admin_id)
-
     if not rows:
         st.info("No reports.")
         return
 
     for r in rows:
-        with st.container(border=True):
-            a, b, c, d = st.columns([3, 2, 1, 1])
+        candidate_id = r["candidate_id"]
+        report_path = r["pdf_path"]
+        pdf_exists = bool(report_path and Path(report_path).exists())
 
+        with st.container(border=True):
+            a, b, c, d = st.columns([3, 1.5, 1, 1])
             a.markdown(f"**{r['name']}**")
             a.caption(f"{r['job_title']} · Job ID {r['public_job_id']}")
             b.metric("Score", f"{r['score']:.1f}/10")
 
-            path = r["pdf_path"]
-            if path and Path(path).exists():
-                c.download_button(
+            # VIEW: reveal the full report and answers below the card.
+            if c.button("View", key=f"view_report_{candidate_id}"):
+                if st.session_state.get("reports_view_candidate_id") == candidate_id:
+                    st.session_state.reports_view_candidate_id = None
+                else:
+                    st.session_state.reports_view_candidate_id = candidate_id
+                st.rerun()
+
+            # DOWNLOAD: offer the stored PDF, if it is available.
+            if pdf_exists:
+                d.download_button(
                     "Download",
-                    data=Path(path).read_bytes(),
-                    file_name=Path(path).name,
+                    data=Path(report_path).read_bytes(),
+                    file_name=Path(report_path).name,
                     mime="application/pdf",
-                    key=f"download_{r['candidate_id']}"
+                    key=f"download_report_{candidate_id}",
                 )
+            else:
+                d.caption("PDF unavailable")
 
-            if d.button("Delete Report", key=f"delete_report_{r['candidate_id']}"):
-                st.session_state[f"confirm_delete_report_{r['candidate_id']}"] = True
+            # DELETE: remove only the report; candidate and answers remain.
+            if a.button("Delete Report", key=f"delete_report_{candidate_id}"):
+                st.session_state[f"confirm_delete_report_{candidate_id}"] = True
 
-            if st.session_state.get(f"confirm_delete_report_{r['candidate_id']}", False):
-                st.warning(f"Are you sure you want to delete the report for {r['name']}? The candidate and interview answers will be retained.")
+            if st.session_state.get(f"confirm_delete_report_{candidate_id}", False):
+                st.warning(
+                    f"Delete the report for {r['name']}? Candidate details and interview answers will be retained."
+                )
                 yes, no = st.columns(2)
-                if yes.button("Yes, delete report", key=f"yes_delete_report_{r['candidate_id']}"):
-                    db.delete_report(r["candidate_id"])
-                    st.session_state[f"confirm_delete_report_{r['candidate_id']}"] = False
+                if yes.button("Yes, delete report", key=f"yes_delete_report_{candidate_id}"):
+                    db.delete_report(candidate_id)
+                    st.session_state[f"confirm_delete_report_{candidate_id}"] = False
+                    if st.session_state.get("reports_view_candidate_id") == candidate_id:
+                        st.session_state.reports_view_candidate_id = None
                     st.rerun()
-                if no.button("Cancel", key=f"cancel_delete_report_{r['candidate_id']}"):
-                    st.session_state[f"confirm_delete_report_{r['candidate_id']}"] = False
+                if no.button("Cancel", key=f"cancel_delete_report_{candidate_id}"):
+                    st.session_state[f"confirm_delete_report_{candidate_id}"] = False
                     st.rerun()
+
+        # Display selected report after its card, without leaving Reports page.
+        if st.session_state.get("reports_view_candidate_id") == candidate_id:
+            show_candidate_report(candidate_id)
 
 
 # ==========================================================
@@ -946,7 +1226,9 @@ def candidate_portal():
     st.caption("Camera and microphone are required for the interview.")
     if st.session_state.candidate_stage == "form":
         with st.form("candidate_start"):
-            code=st.text_input("Job ID",max_chars=4); name=st.text_input("Full name"); email=st.text_input("Email")
+            code=st.text_input("Job ID",max_chars=4)
+            name=st.text_input("Full name")
+            email=st.text_input("Email")
             consent=st.checkbox("I consent to continuous video/audio recording and automated analysis for this interview.")
             submit=st.form_submit_button("Prepare Interview",use_container_width=True)
         if submit:
@@ -956,6 +1238,8 @@ def candidate_portal():
             else:
                 job=db.get_job(code.strip())
                 if not job: st.error("Job not found.")
+                elif str(job["admin_id"]) != str(st.session_state.get("admin_id")):
+                    st.error("Authorization denied. You can only conduct interviews for jobs created by your logged-in admin account.")
                 else:
                     total_count=int(job["question_count"] or 5)
                     intro="Tell me about yourself."
@@ -1145,7 +1429,12 @@ def candidate_portal():
         pdf=st.session_state.candidate_pdf
         if pdf and Path(pdf).exists():st.download_button("Download Report PDF",Path(pdf).read_bytes(),file_name=Path(pdf).name,mime="application/pdf")
         if st.session_state.video_path:st.caption("Interview video saved locally.")
-        if st.button("Start another interview"):
+        close_report_col, start_again_col = st.columns([1, 3])
+        if close_report_col.button("✖ Close Report", key="close_candidate_final_report"):
+            reset_candidate()
+            st.session_state.portal_selection = "Admin Panel"
+            st.rerun()
+        if start_again_col.button("Start another interview", key="start_another_interview_complete"):
             st.session_state["restart_interview_admin_gate"] = True
             st.rerun()
 
@@ -1163,12 +1452,71 @@ def candidate_portal():
 
             if authorize_restart:
                 restart_admin_row = db.get_admin_by_username(restart_admin_username.strip())
-                if restart_admin_row and check_password(restart_admin_password, restart_admin_row["password_hash"]):
+                original_job = db.get_job_by_pk(st.session_state.get("candidate_job_pk"))
+
+                # Authorization requires valid credentials AND ownership of this job.
+                if (
+                    restart_admin_row
+                    and original_job
+                    and check_password(restart_admin_password, restart_admin_row["password_hash"])
+                    and str(restart_admin_row["id"]) == str(original_job["admin_id"])
+                ):
                     st.session_state["restart_interview_admin_gate"] = False
                     reset_candidate()
                     st.rerun()
                 else:
-                    st.error("Incorrect admin username or password. Candidate cannot restart the interview.")
+                    st.error(
+                        "Authorization denied. Only the admin who created this job "
+                        "can authorize another interview."
+                    )
+
+
+# ==========================================================
+# GLOBAL NAVIGATION CONTROLS
+# ==========================================================
+def render_global_navigation():
+    """Show Back only after workspace navigation/activity, never on Dashboard.
+
+    Dashboard is treated as the front page and intentionally has no Back button.
+    On the other four workspace modules, Back returns to the prior module/page
+    (normally Dashboard). Job-detail Back behavior is handled first so the user
+    returns to the job list without losing the current module.
+    """
+    active_interview = st.session_state.get("candidate_stage") == "interview"
+    admin_access_screen = not st.session_state.get("admin_logged_in", False)
+    current_page = st.session_state.get("admin_page", "Dashboard")
+
+    # Never show Back on the front-page Dashboard, Admin Access, or during interview.
+    if active_interview or admin_access_screen or current_page == "Dashboard":
+        return
+
+    # Back is only displayed after navigation/activity has been recorded.
+    if not st.session_state.get("navigation_has_activity", False):
+        return
+
+    back_col, spacer = st.columns([1.15, 8.85])
+    with back_col:
+        if st.button("← Back", key="global_back_button", use_container_width=True):
+            if st.session_state.get("portal_selection") == "Candidate Interview":
+                reset_candidate()
+                st.session_state.portal_selection = "Admin Panel"
+                st.session_state.admin_page = "Dashboard"
+                st.session_state.back_target_page = None
+                st.session_state.navigation_has_activity = False
+            elif current_page == "Manage Jobs" and st.session_state.get("selected_job_pk"):
+                # Back from a job detail view to the job listing within Manage Jobs.
+                st.session_state.selected_job_pk = None
+                st.session_state.selected_candidate_id = None
+            else:
+                target = st.session_state.get("back_target_page")
+                valid_pages = ["Dashboard", "Create Job", "Manage Jobs", "Candidates", "Reports"]
+                if target not in valid_pages or target == current_page:
+                    target = "Dashboard"
+                st.session_state.admin_page = target
+                st.session_state.back_target_page = "Dashboard"
+                # Navigation has occurred; Back will remain available on non-front pages.
+                st.session_state.navigation_has_activity = True
+            st.rerun()
 
 
 # ==========================================================
@@ -1179,7 +1527,7 @@ components.html("""
 <div id="hl-hero" style="position:relative;overflow:hidden;height:150px;padding:4px 0 0 0;background:transparent;">
   <canvas id="hl-snow" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
   <div style="position:relative;z-index:1;">
-    <h1 style="font-family:inherit;font-size:56px;font-weight:800;letter-spacing:-2px;color:#f4f6ff;margin:0 0 16px 0;">HireLens</h1>
+    <div style="display:flex;align-items:center;gap:16px;margin:0 0 16px 0;"><h1 style="font-family:inherit;font-size:56px;font-weight:800;letter-spacing:-2px;color:#f4f6ff;margin:0;">HireLens</h1></div>
     <p style="font-family:inherit;font-size:18px;color:#9aa9c7;margin:0;">AI-assisted job interviews · Local recruitment workspace</p>
   </div>
 </div>
@@ -1202,26 +1550,25 @@ components.html("""
 </script>
 """, height=155)
 
-portal = st.sidebar.selectbox(
-    "Portal",
-    [
-        "Candidate Interview",
-        "Admin Panel"
-    ]
-)
+# Global controls appear on logged-in workspace pages; hidden on Admin Access and during active interviews.
+render_global_navigation()
 
-if portal == "Candidate Interview":
-
-    candidate_portal()
-
+# SECURITY: Require admin login before showing either workspace or candidate portal.
+if not st.session_state.get("admin_logged_in", False):
+    admin_auth()
 else:
+    portal = st.sidebar.selectbox(
+        "Portal",
+        [
+            "Admin Panel",
+            "Candidate Interview",
+        ],
+        key="portal_selection",
+    )
 
-    if not st.session_state.admin_logged_in:
-
-        admin_auth()
-
+    if portal == "Candidate Interview":
+        candidate_portal()
     else:
-
         admin_sidebar()
 
         page = st.session_state.admin_page
